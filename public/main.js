@@ -23,6 +23,24 @@ const LANG_COLORS = {
   Vue:         '#42B883',
 };
 
+/* ---- Dark mode toggle ---- */
+const themeToggle = document.getElementById('themeToggle');
+const htmlEl = document.documentElement;
+
+function applyTheme(dark) {
+  htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+// Sync button aria-label with whatever the inline <head> script already set
+applyTheme(htmlEl.getAttribute('data-theme') === 'dark');
+
+themeToggle.addEventListener('click', () => {
+  const dark = htmlEl.getAttribute('data-theme') !== 'dark';
+  sessionStorage.setItem('theme', dark ? 'dark' : 'light');
+  applyTheme(dark);
+});
+
 /* ---- Nav: scroll shadow ---- */
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
